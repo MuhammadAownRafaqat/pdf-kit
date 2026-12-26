@@ -7,6 +7,11 @@ param(
   [string]$Password
 )
 $ErrorActionPreference = 'Stop'
+trap {
+  Write-Host "::error::$($_.Exception.Message)"
+  Write-Host $_.ScriptStackTrace
+  throw
+}
 
 # Build the test package with the test publisher.
 $arguments = @('src\PdfKit.App\PdfKit.App.csproj', '/p:Configuration=Release', '/p:Platform=x64',
