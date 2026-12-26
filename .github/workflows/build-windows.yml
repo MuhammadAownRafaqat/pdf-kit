@@ -60,10 +60,6 @@ jobs:
             exit $code
           }
 
-      - name: Build and sign a test MSIX with a self-signed certificate
-        shell: powershell
-        run: .\scripts\build-test-msix.ps1
-
       - name: Show what was built
         if: always()
         shell: pwsh
@@ -79,11 +75,4 @@ jobs:
         with:
           name: PdfKit-msix-x64
           path: artifacts/msix/**
-          if-no-files-found: error
-
-      - name: Upload the signed test MSIX and test certificate
-        uses: actions/upload-artifact@v4
-        with:
-          name: PdfKit-msix-test-signed-x64
-          path: artifacts/test-signed/**
           if-no-files-found: error
