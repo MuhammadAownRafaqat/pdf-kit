@@ -24,7 +24,7 @@ try { $manifest.Save($writer) } finally { $writer.Close() }
 
 # Self-signed code-signing certificate for testing only.
 $cert = New-SelfSignedCertificate -Type CodeSigningCert -Subject $publisher `
-  -KeyExportPolicy ExportPfx -KeyLength 2048 -HashAlgorithm SHA256 `
+  -KeyExportPolicy Exportable -KeyLength 2048 -HashAlgorithm SHA256 `
   -CertStoreLocation 'Cert:\CurrentUser\My' -NotAfter (Get-Date).AddYears(1)
 $password = [Guid]::NewGuid().ToString('N')
 $securePassword = ConvertTo-SecureString -String $password -Force -AsPlainText
