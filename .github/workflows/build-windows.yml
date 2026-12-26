@@ -1,0 +1,78 @@
+name: Build Windows app and MSIX
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows-build:
+    name: Test core and build MSIX (Windows x64)
+    runs-on: windows-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Set up .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Add MSBuild to PATH
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Restore the core library and tests
+        run: dotnet restore tests/PdfKit.Core.Tests/PdfKit.Core.Tests.csproj
+
+      - name: Run unit tests for the PDF logic
+        run: dotnet test tests/PdfKit.Core.Tests/PdfKit.Core.Tests.csproj --configuration Release --no-restore --logger "console;verbosity=normal"
+
+      - name: Restore the WinUI app packages
+        run: msbuild src/PdfKit.App/PdfKit.App.csproj /t:Restore /p:Configuration=Release /p:Platform=x64
+
+      - name: Build the app and create the unsigned MSIX
+        shell: pwsh
+        run: |
+          $arguments = @(
+            'src/PdfKit.App/PdfKit.App.csproj',
+            '/p:Configuration=Release',
+            '/p:Platform=x64',
+            '/p:GenerateAppxPackageOnBuild=true',
+            '/p:UapAppxPackageBuildMode=SideloadOnly',
+            '/p:AppxBundle=Never',
+            '/p:AppxPackageSigningEnabled=false',
+            "/p:AppxPackageDir=$env:GITHUB_WORKSPACE\artifacts\msix\\"
+          )
+          & msbuild @arguments 2>&1 | Tee-Object -FilePath build-app.log | ForEach-Object { Write-Host $_ }
+          $code = $LASTEXITCODE
+          if ($code -ne 0) {
+            Write-Host 'Errors from the build log:'
+            Select-String -Path build-app.log -Pattern 'error [A-Z]+[0-9]+', ': error ' |
+              Select-Object -First 30 |
+              ForEach-Object { Write-Host "::error::$($_.Line.Trim())" }
+            exit $code
+          }
+
+      - name: Show what was built
+        if: always()
+        shell: pwsh
+        run: |
+          if (Test-Path artifacts) {
+            Get-ChildItem -Recurse artifacts -File | Select-Object FullName, Length | Format-Table -AutoSize
+          } else {
+            Write-Host "No artifacts folder was created."
+          }
+
+      - name: Upload the MSIX package
+        uses: actions/upload-artifact@v4
+        with:
+          name: PdfKit-msix-x64
+          path: artifacts/msix/**
+          if-no-files-found: error

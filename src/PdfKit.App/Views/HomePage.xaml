@@ -1,0 +1,124 @@
+<Page
+    x:Class="PdfKit.App.Views.HomePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:PdfKit.App.ViewModels"
+    Background="Transparent">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Padding="32,24,32,40" Spacing="24" MaxWidth="1040" HorizontalAlignment="Left">
+
+            <!-- Heading -->
+            <StackPanel Spacing="6">
+                <TextBlock Text="PDF Kit" Style="{StaticResource PageTitleStyle}" FontSize="34" />
+                <TextBlock Style="{StaticResource SecondaryTextStyle}" FontSize="15"
+                           Text="Simple PDF tools for office papers and study notes." />
+            </StackPanel>
+
+            <!-- Tool tiles -->
+            <StackPanel Spacing="12">
+                <TextBlock Text="Tools" Style="{StaticResource SectionTitleStyle}" />
+                <Grid ColumnSpacing="12" RowSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <Button Grid.Row="0" Grid.Column="0" Style="{StaticResource ToolTileStyle}" Click="MergeTile_Click">
+                        <StackPanel Spacing="8">
+                            <FontIcon Glyph="&#xE8C8;" FontSize="24" HorizontalAlignment="Left" />
+                            <TextBlock Text="Merge PDFs" FontWeight="SemiBold" FontSize="16" />
+                            <TextBlock Text="Join several PDFs into one file. Put them in the order you want." Style="{StaticResource SecondaryTextStyle}" FontSize="13" />
+                        </StackPanel>
+                    </Button>
+
+                    <Button Grid.Row="0" Grid.Column="1" Style="{StaticResource ToolTileStyle}" Click="ExtractTile_Click">
+                        <StackPanel Spacing="8">
+                            <FontIcon Glyph="&#xE7C3;" FontSize="24" HorizontalAlignment="Left" />
+                            <TextBlock Text="Extract pages" FontWeight="SemiBold" FontSize="16" />
+                            <TextBlock Text="Pull out selected pages or page ranges into a new PDF." Style="{StaticResource SecondaryTextStyle}" FontSize="13" />
+                        </StackPanel>
+                    </Button>
+
+                    <Button Grid.Row="0" Grid.Column="2" Style="{StaticResource ToolTileStyle}" Click="OrganizeTile_Click">
+                        <StackPanel Spacing="8">
+                            <FontIcon Glyph="&#xE8A9;" FontSize="24" HorizontalAlignment="Left" />
+                            <TextBlock Text="Organize pages" FontWeight="SemiBold" FontSize="16" />
+                            <TextBlock Text="See page previews. Drag to reorder, rotate or delete pages." Style="{StaticResource SecondaryTextStyle}" FontSize="13" />
+                        </StackPanel>
+                    </Button>
+
+                    <Button Grid.Row="1" Grid.Column="0" Style="{StaticResource ToolTileStyle}" Click="ImagesTile_Click">
+                        <StackPanel Spacing="8">
+                            <FontIcon Glyph="&#xEB9F;" FontSize="24" HorizontalAlignment="Left" />
+                            <TextBlock Text="Images to PDF" FontWeight="SemiBold" FontSize="16" />
+                            <TextBlock Text="Turn JPG and PNG pictures into one PDF. Choose A4 or Letter." Style="{StaticResource SecondaryTextStyle}" FontSize="13" />
+                        </StackPanel>
+                    </Button>
+
+                    <Button Grid.Row="1" Grid.Column="1" Style="{StaticResource ToolTileStyle}" Click="PasswordTile_Click">
+                        <StackPanel Spacing="8">
+                            <FontIcon Glyph="&#xE72E;" FontSize="24" HorizontalAlignment="Left" />
+                            <TextBlock Text="Password protect" FontWeight="SemiBold" FontSize="16" />
+                            <TextBlock Text="Add a password to a PDF, or save an unlocked copy of a locked PDF." Style="{StaticResource SecondaryTextStyle}" FontSize="13" />
+                        </StackPanel>
+                    </Button>
+                </Grid>
+            </StackPanel>
+
+            <!-- Recent files -->
+            <StackPanel Spacing="12">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Recent files" Style="{StaticResource SectionTitleStyle}" VerticalAlignment="Center" />
+                    <Button Grid.Column="1" Content="Clear list" Command="{x:Bind ViewModel.ClearRecentCommand}" />
+                </Grid>
+
+                <Border Style="{StaticResource CardStyle}" Padding="8">
+                    <Grid>
+                        <TextBlock Style="{StaticResource SecondaryTextStyle}" Margin="12" Text="No recent files yet. Files you create with PDF Kit appear here."
+                                   Visibility="{x:Bind ViewModel.EmptyRecentVisibility, Mode=OneWay}" />
+                        <ListView ItemsSource="{x:Bind ViewModel.RecentFiles}" SelectionMode="None" IsItemClickEnabled="True"
+                                  ItemClick="RecentList_ItemClick" Visibility="{x:Bind ViewModel.RecentVisibility, Mode=OneWay}">
+                            <ListView.ItemTemplate>
+                                <DataTemplate x:DataType="vm:RecentFileViewModel">
+                                    <Grid ColumnSpacing="12" Padding="4,8">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <FontIcon Grid.Column="0" Glyph="{x:Bind Glyph}" FontSize="18" VerticalAlignment="Center" />
+                                        <StackPanel Grid.Column="1" Spacing="2">
+                                            <TextBlock Text="{x:Bind FileName}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Text="{x:Bind DetailText}" Style="{StaticResource SecondaryTextStyle}" FontSize="12" />
+                                        </StackPanel>
+                                    </Grid>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                    </Grid>
+                </Border>
+            </StackPanel>
+
+            <!-- About panel -->
+            <StackPanel Spacing="12">
+                <TextBlock Text="About PDF Kit" Style="{StaticResource SectionTitleStyle}" />
+                <Border Style="{StaticResource CardStyle}">
+                    <StackPanel Spacing="10">
+                        <TextBlock Style="{StaticResource SecondaryTextStyle}" FontSize="12"
+                                   Text="Version 1.0.0. Built with the Windows App SDK and .NET (MIT licences, Microsoft and the .NET Foundation). PDF processing uses PDFsharp 6.2.4 (MIT licence, empira Software GmbH). Page previews use the PDF viewer built into Windows." />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+        </StackPanel>
+    </ScrollViewer>
+</Page>

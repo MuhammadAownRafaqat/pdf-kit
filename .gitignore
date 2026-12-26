@@ -1,0 +1,30 @@
+# Build output
+bin/
+obj/
+artifacts/
+AppPackages/
+Packages/
+*.msix
+*.msixbundle
+*.appx
+*.appxbundle
+*.appxupload
+
+# IDE
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userprefs
+*.csproj.user
+
+# Test output
+TestResults/
+*.trx
+*.coverage
+coverage*.xml
+
+# OS
+.DS_Store
+Thumbs.db

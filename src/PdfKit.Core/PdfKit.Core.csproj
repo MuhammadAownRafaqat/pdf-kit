@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>PdfKit.Core</RootNamespace>
+    <AssemblyName>PdfKit.Core</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <!-- App code is MIT. Keep PDFsharp pinned: 6.2.4 is the last MIT-licensed release.
+         Newer PDFsharp versions (6.5+) use an AGPL / commercial dual licence. -->
+    <PdfSharpVersion>6.2.4</PdfSharpVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="PDFsharp" Version="$(PdfSharpVersion)" />
+  </ItemGroup>
+
+</Project>
