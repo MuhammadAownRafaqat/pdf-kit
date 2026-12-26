@@ -1,4 +1,9 @@
 $ErrorActionPreference = 'Stop'
+trap {
+  Write-Host "::error::$($_.Exception.Message)"
+  Write-Host $_.ScriptStackTrace
+  exit 1
+}
 $publisher = 'CN=PDFKit Test'
 $root = $env:GITHUB_WORKSPACE
 $testDir = Join-Path $root 'artifacts\test-signed'
