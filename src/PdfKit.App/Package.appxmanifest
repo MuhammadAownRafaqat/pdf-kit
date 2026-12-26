@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <!--
-  PDF Kit package manifest.
+  The PDF Kit package manifest.
 
   Before you publish to the Microsoft Store, replace Identity Name, Publisher and
   PublisherDisplayName with the values that Partner Center gives you for your app.
@@ -21,7 +21,7 @@
   <mp:PhoneIdentity PhoneProductId="7d3f6c2e-5a41-4b8e-9c1d-2f6a8b0e4c31" PhonePublisherId="00000000-0000-0000-0000-000000000000" />
 
   <Properties>
-    <DisplayName>PDF Kit</DisplayName>
+    <DisplayName>The PDF Kit</DisplayName>
     <PublisherDisplayName>AownTheScientist</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
@@ -39,12 +39,12 @@
       Executable="$targetnametoken$.exe"
       EntryPoint="$targetentrypoint$">
       <uap:VisualElements
-        DisplayName="PDF Kit"
+        DisplayName="The PDF Kit"
         Description="PDF tools: merge, extract pages, organize pages, turn images into a PDF, and add or remove a password."
         BackgroundColor="transparent"
         Square150x150Logo="Assets\Square150x150Logo.png"
         Square44x44Logo="Assets\Square44x44Logo.png">
-        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" ShortName="PDF Kit" />
+        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" ShortName="The PDF Kit" />
         <uap:SplashScreen Image="Assets\SplashScreen.png" />
       </uap:VisualElements>
     </Application>
