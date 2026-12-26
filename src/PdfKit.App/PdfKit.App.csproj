@@ -23,7 +23,16 @@
     <!-- Store uploads must be unsigned. The Store signs the package. -->
     <AppxPackageSigningEnabled>false</AppxPackageSigningEnabled>
     <AppxBundle>Never</AppxBundle>
+    <!-- The workflow can pass /p:AppxManifestPath=... to use a copy of the manifest
+         with a test publisher. A normal build uses Package.appxmanifest. -->
+    <AppxManifestPath Condition="'$(AppxManifestPath)' == ''">Package.appxmanifest</AppxManifestPath>
   </PropertyGroup>
+
+  <ItemGroup>
+    <AppxManifest Include="$(AppxManifestPath)">
+      <SubType>Designer</SubType>
+    </AppxManifest>
+  </ItemGroup>
 
   <ItemGroup>
     <Content Include="Assets\AppIcon.ico" />
