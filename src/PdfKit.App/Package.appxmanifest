@@ -14,15 +14,15 @@
   IgnorableNamespaces="uap rescap">
 
   <Identity
-    Name="PdfKit.PdfKit"
-    Publisher="CN=PDFKit"
+    Name="AownTheScientist.ThePDFKit"
+    Publisher="CN=B6D62080-051D-4649-9A70-E8072936F1BE"
     Version="1.0.0.0" />
 
   <mp:PhoneIdentity PhoneProductId="7d3f6c2e-5a41-4b8e-9c1d-2f6a8b0e4c31" PhonePublisherId="00000000-0000-0000-0000-000000000000" />
 
   <Properties>
     <DisplayName>PDF Kit</DisplayName>
-    <PublisherDisplayName>PDF Kit</PublisherDisplayName>
+    <PublisherDisplayName>AownTheScientist</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
 
